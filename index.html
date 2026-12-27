@@ -40,9 +40,10 @@
 <ul>
   <li>你在该功能中提交的<strong>文本内容</strong>（如你的提问、相关语录）；</li>
   <li>你在设置中填写的<strong>称呼</strong>（如有），用于让对话里的哲人这样称呼你；</li>
-  <li>一个<strong>设备标识符</strong>（iOS 的 <code>identifierForVendor</code>）。该标识符不包含你的姓名、邮箱等个人身份信息，仅用于<strong>限流与防滥用</strong>（控制调用频次、防止接口被盗用）。卸载应用后该标识符会重置。</li>
+  <li>一个<strong>设备标识符</strong>（iOS 的 <code>identifierForVendor</code>）。该标识符不包含你的姓名、邮箱等个人身份信息，仅用于<strong>限流与防滥用</strong>（控制调用频次、防止接口被盗用），以及下面说的网络日志。卸载应用后该标识符会重置。</li>
 </ul>
-<p>上述文本仅用于"即时生成本次回复"。转发服务仅短期保留设备标识符与调用计数（用于限流与成本控制），这些计数存放在第三方 Redis 服务 Upstash（位于中国大陆境外）。AI 服务提供方对输入/输出的处理与保留，适用其自身的隐私与服务条款（阿里云灵积 / 通义千问）。我们不会将这些内容用于广告或对外出售。<strong>若你不使用 AI 功能，你写下的任何内容都不会被传输。</strong></p>
+<p>上述文本仅用于"即时生成本次回复"。转发服务不保存你提交的文本，也不保存生成的回复。限流启用时，转发服务会短期保留设备标识符与调用计数，这些计数存放在第三方 Redis 服务 Upstash（位于中国大陆境外）。AI 服务提供方对输入/输出的处理与保留，适用其自身的隐私与服务条款（阿里云灵积 / 通义千问）。我们不会将这些内容用于广告或对外出售。<strong>若你不使用 AI 功能，你写下的任何内容都不会被传输。</strong></p>
+<p><strong>网络日志</strong>：为履行《网络安全法》的日志留存义务并排查故障，转发服务会为每次 AI 请求记录一行日志，内容为：时间、操作类型、设备标识符、IP 地址、目标地址、客户端标识（应用与系统的版本）、所用模型和处理结果。<strong>日志不含你提交的文本和生成的回复</strong>。日志存放在阿里云日志服务（香港地域），保留 200 天后自动删除，仅开发者可以查阅，不用于广告或分析你的行为；除法律法规要求外，不向他人提供。</p>
 <p>其中两项发送的只有本应用自带的文字，<strong>不含你写的任何内容</strong>：<strong>当代语境解读</strong>在你打开一句话的详情页时会预先生成，发送的是这句名言本身；<strong>选字后的翻译 / 释义与哲学百科</strong>发送的是你选中的那几个字，以及它所在的正文、译文和解读。两者同样附带上述设备标识符。查词结果下方若提供外部百科的链接，点开后会在 Safari 中打开对应网站，链接里包含所查的词条名，适用该网站自己的隐私政策。</p>
 
 <h2>3. 系统权限</h2>
@@ -89,9 +90,10 @@
 <ul>
   <li>the <strong>text you submit</strong> in that feature (e.g., your question and the relevant saying);</li>
   <li>the <strong>name you set</strong> in Settings, if any, so the thinker can address you by it;</li>
-  <li>a <strong>device identifier</strong> (iOS <code>identifierForVendor</code>). It contains no name, email, or other personal identity; it is used solely for <strong>rate-limiting and abuse prevention</strong>, and it resets when the App is uninstalled.</li>
+  <li>a <strong>device identifier</strong> (iOS <code>identifierForVendor</code>). It contains no name, email, or other personal identity; it is used solely for <strong>rate-limiting and abuse prevention</strong> and for the network log described below, and it resets when the App is uninstalled.</li>
 </ul>
-<p>The text is used only to generate that single response. The relay retains only the device identifier and request counts short-term (for rate-limiting and cost control), stored with the third-party Redis service Upstash (located outside mainland China). The AI provider's processing and retention of inputs/outputs are governed by its own privacy terms (Alibaba Cloud DashScope / Qwen). We do not use this content for advertising or sell it. <strong>If you do not use the AI features, nothing you write is ever transmitted.</strong></p>
+<p>The text is used only to generate that single response. The relay stores neither the text you submit nor the response. When rate-limiting is switched on, the relay keeps the device identifier and request counts for a short time, stored with the third-party Redis service Upstash (located outside mainland China). The AI provider's processing and retention of inputs/outputs are governed by its own privacy terms (Alibaba Cloud DashScope / Qwen). We do not use this content for advertising or sell it. <strong>If you do not use the AI features, nothing you write is ever transmitted.</strong></p>
+<p><strong>Network log</strong>: to meet the log-retention duty under China's Cybersecurity Law and to diagnose faults, the relay writes one log line for each AI request, containing the time, type of operation, device identifier, IP address, destination address, client string (app and system version), model used, and outcome. <strong>It contains neither the text you submit nor the response</strong>. The log is kept with Alibaba Cloud Log Service (Hong Kong region), is deleted automatically after 200 days, can be read only by the developer, and is not used for advertising or to analyse your behaviour. It is not shared with others except where the law requires.</p>
 <p>Two of these features send only the App's own text and <strong>nothing you have written</strong>. The <strong>modern-context reading</strong> is prepared when you open the page of a saying, and sends the saying itself. <strong>Translation and encyclopedia notes on selected words</strong> send the words you selected together with the passage, translation and interpretation around them. Both also carry the device identifier described above. If a result offers a link to an outside encyclopedia, tapping it opens that site in Safari; the link contains the term being looked up, and that site's own privacy policy applies.</p>
 
 <h2>3. System permissions</h2>
